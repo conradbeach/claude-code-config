@@ -16,4 +16,4 @@ Don't commit directly to the stage branch; always merge in a feature branch.
 - Do not open a pull request unless I explicitly ask for one. Even if the work appears finished and pushed, wait for an explicit request before running `gh pr create` or equivalent.
 
 ## GitHub Handle
-- When mentioning me by handle in PRs, issues, or comments, my GitHub username is `@conradbeach`. Do not derive it from my local Unix username or email — those are potentially different.
+- When mentioning me by handle in PRs, issues, or comments, use my actual GitHub username. Do not derive it from my local Unix username or email — those are potentially different. If you're not sure what it is, ask.

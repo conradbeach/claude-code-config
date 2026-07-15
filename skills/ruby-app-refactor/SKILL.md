@@ -23,7 +23,7 @@ This routine runs **autonomously** (on a schedule; the user cannot answer mid-ru
 Use `wt` to create a dedicated worktree with a predictable, dated branch name so repeated runs don't collide and PRs are easy to find later:
 
 ```bash
-wt switch --create conrad/refactor/automated-$(date +%Y-%m-%d)
+wt switch --create claude/refactor/automated-$(date +%Y-%m-%d)
 ```
 
 This creates the worktree, checks out the new branch, and switches you into it. All subsequent steps run inside the worktree. If `wt` is not installed or fails, stop and tell the user.
@@ -57,7 +57,7 @@ Constrain the pick so the change stays **small and easily reviewable**:
 - **Critical** and security findings (SQL injection, mass assignment, XSS, auth). These need dedicated, carefully-reviewed fixes, not an automated draft PR. Note them in the final report so the user can ticket them, but don't act on them here.
 - Migrations, seeds, vendored code, generated code.
 - Files with recent commits from other contributors or that appear in open PRs — check `git log -- <file>` and `gh pr list --search "<file>"` for each file you plan to touch.
-- Files refactored in a recent run — check `gh pr list --state all --search "conrad/refactor/automated in:title" --limit 10`.
+- Files refactored in a recent run — check `gh pr list --state all --search "claude/refactor/automated in:title" --limit 10`.
 
 If no finding looks safe to act on, report that (surfacing any Critical/security findings) and stop. Skipping a run is fine.
 

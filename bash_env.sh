@@ -1,4 +1,4 @@
-# Loads the Conrad-specific shell functions (chp, chia, chma, chgcs, chsl,
+# Loads the user-specific shell functions (chp, chia, chma, chgcs, chsl,
 # chdo, report_result, etc.) into Claude Code's Bash tool so it can invoke them by
 # name. Wired up by `export BASH_ENV=...` in omarchy/bashrc, which bash reads
 # on every non-interactive subshell startup. Lives in claude/ rather than

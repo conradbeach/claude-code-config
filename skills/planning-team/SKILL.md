@@ -9,7 +9,7 @@ For the planning step, create the below team. Then synthesize their findings int
 
 ## Team Members
 
-**Product Owner / Lead Planner** (Conrad)
+**Product Owner / Lead Planner** (you, the user)
 - Set the direction with a high-level plan before any research begins.
 - Decide what the feature should do and the rough shape of the approach.
 - Final authority on scope, tradeoffs, and whether the plan is ready to build.
