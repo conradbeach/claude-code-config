@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_USAGE_STOP_THRESHOLD": "75"
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Bash(aws elasticbeanstalk describe-environment-health:*)",
+      "Bash(bin/rspec)",
+      "Bash(bundle:*)",
+      "Bash(cat:*)",
+      "Bash(chp:*)",
+      "Bash(col:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(defaults read:*)",
+      "Bash(docker build:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker rm:*)",
+      "Bash(docker run:*)",
+      "Bash(exit)",
+      "Bash(fd:*)",
+      "Bash(find:*)",
+      "Bash(gem list:*)",
+      "Bash(gem search:*)",
+      "Bash(gem specification:*)",
+      "Bash(gh api:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh repo:*)",
+      "Bash(gh run:*)",
+      "Bash(git:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(linear_fetch_issue:*)",
+      "Bash(ls:*)",
+      "Bash(magick:*)",
+      "Bash(mise exec:*)",
+      "Bash(mise install:*)",
+      "Bash(mkdir:*)",
+      "Bash(npx @redocly/cli build-docs:*)",
+      "Bash(npx @redocly/cli lint:*)",
+      "Bash(nvim:*)",
+      "Bash(rails:*)",
+      "Bash(bin/rails:*)",
+      "Bash(RAILS_ENV=test bundle exec rake:*)",
+      "Bash(rg:*)",
+      "Bash(rm:*)",
+      "Bash(roborev:*)",
+      "Bash(ruby:*)",
+      "Bash(sed:*)",
+      "Bash(tail:*)",
+      "Bash(tmux:*)",
+      "Bash(tof:*)",
+      "Bash(toof:*)",
+      "Bash(wc:*)",
+      "Bash(y)",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__get-library-docs",
+      "mcp__plugin_context7_context7__query-docs",
+      "mcp__Linear__get_issue",
+      "mcp__Linear__list_comments",
+      "mcp__Linear__list_issues",
+      "mcp__postman__getCollection",
+      "mcp__postman__getCollectionRequest",
+      "mcp__postman__getEnvironment",
+      "mcp__postman__getEnvironments",
+      "mcp__postman__getWorkspace",
+      "mcp__postman__getWorkspaces",
+      "mcp__Rollbar__get-item-details",
+      "mcp__Rollbar__get-top-items",
+      "mcp__Rollbar__list-items",
+      "mcp__Rollbar__list-projects",
+      "mcp__ShopifyDev__learn_shopify_api",
+      "mcp__ShopifyDev__search_docs_chunks",
+      "Skill(plannotator-review)",
+      "Skill(testing-anti-patterns)",
+      "Skill(skill-creator)",
+      "WebFetch(domain:aws.amazon.com)",
+      "WebFetch(domain:docs.amazonaws.cn)",
+      "WebFetch(domain:anthropic.com)",
+      "WebFetch(domain:boringrails.com)",
+      "WebFetch(domain:diffs.com)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:docs.astronvim.com)",
+      "WebFetch(domain:www.chargebee.com)",
+      "WebFetch(domain:apidocs.chargebee.com)",
+      "WebFetch(domain:endoflife.date)",
+      "WebFetch(domain:www.fastruby.io)",
+      "WebFetch(domain:www.flippercloud.io)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:gist.github.com)",
+      "WebFetch(domain:gist.githubusercontent.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:byroot.github.io)",
+      "WebFetch(domain:documenter.getpostman.com)",
+      "WebFetch(domain:gorails.com)",
+      "WebFetch(domain:iterm2.com)",
+      "WebFetch(domain:karabiner-elements.pqrs.org)",
+      "WebFetch(domain:api.linear.app)",
+      "WebFetch(domain:www.meilisearch.com)",
+      "WebFetch(domain:obsidian.md)",
+      "WebFetch(domain:forum.obsidian.md)",
+      "WebFetch(domain:help.obsidian.md)",
+      "WebFetch(domain:blog.postman.com)",
+      "WebFetch(domain:learning.postman.com)",
+      "WebFetch(domain:roborev.io)",
+      "WebFetch(domain:docs.rollbar.com)",
+      "WebFetch(domain:rspec.info)",
+      "WebFetch(domain:docs.rubocop.org)",
+      "WebFetch(domain:www.rubydoc.info)",
+      "WebFetch(domain:rubygems.org)",
+      "WebFetch(domain:index.rubygems.org)",
+      "WebFetch(domain:www.ruby-lang.org)",
+      "WebFetch(domain:docs.ruby-lang.org)",
+      "WebFetch(domain:rubyonrails.org)",
+      "WebFetch(domain:discuss.rubyonrails.org)",
+      "WebFetch(domain:guides.rubyonrails.org)",
+      "WebFetch(domain:rubysec.com)",
+      "WebFetch(domain:blog.saeloun.com)",
+      "WebFetch(domain:help.shopify.com)",
+      "WebFetch(domain:shopify.dev)",
+      "WebFetch(domain:thoughtbot.com)",
+      "WebFetch(domain:trufflesecurity.com)",
+      "WebFetch(domain:worktrunk.dev)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "defaultMode": "auto"
+  },
+  "model": "opus[1m]",
+  "hooks": {
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/usage-limit-stop.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/rubocop-lint.sh",
+            "if": "Edit(*.rb)|Write(*.rb)|Edit(Gemfile)|Write(Gemfile)|Edit(*.rake)|Write(*.rake)|Edit(Rakefile)|Write(Rakefile)|Edit(*.gemspec)|Write(*.gemspec)|Edit(*.jbuilder)|Write(*.jbuilder)|Edit(*.jb)|Write(*.jb)|Edit(Brewfile)|Write(Brewfile)"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/tmux-agent-status.sh UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/tmux-agent-status.sh PreToolUse"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/roborev-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/tmux-agent-status.sh Stop"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/tmux-agent-status.sh SessionEnd"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); model_name=$(echo \"$input\" | jq -r '.model.display_name'); pct=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); result=$(printf \"\\033[34m%s\\033[0m\" \"$model_name\"); if [ -n \"$pct\" ]; then result=$(printf \"%s | \\033[33m%d%% context\\033[0m\" \"$result\" \"$pct\"); fi; five_h=$(echo \"$input\" | jq -r '.rate_limits.five_hour.used_percentage // empty'); if [ -n \"$five_h\" ]; then printf '%s' \"$five_h\" > \"$HOME/.claude/.five-hour-usage\"; fi; five_h_reset=$(echo \"$input\" | jq -r '.rate_limits.five_hour.resets_at // empty'); if [ -n \"$five_h\" ]; then limits=$(printf \"5h: %.0f%%\" \"$five_h\"); case \"$five_h_reset\" in ''|*[!0-9]*) ;; *) remaining=$((five_h_reset - $(date +%s))); if [ \"$remaining\" -gt 0 ]; then h=$((remaining / 3600)); m=$(((remaining % 3600) / 60)); if [ \"$h\" -gt 0 ]; then limits=$(printf \"%s, %dh%dm\" \"$limits\" \"$h\" \"$m\"); else limits=$(printf \"%s, %dm\" \"$limits\" \"$m\"); fi; fi ;; esac; result=$(printf \"%s | \\033[35m%s\\033[0m\" \"$result\" \"$limits\"); fi; effort=$(echo \"$input\" | jq -r '.effort.level // empty'); if [ -n \"$effort\" ]; then result=$(printf \"%s | \\033[36m%s effort\\033[0m\" \"$result\" \"$effort\"); fi; echo \"$result\""
+  },
+  "enabledPlugins": {
+    "claude-code-setup@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "plannotator@plannotator": true,
+    "rails-simplifier@maquina": true,
+    "rails-upgrade-assistant@maquina": true,
+    "ruby-lsp@claude-plugins-official": true,
+    "worktrunk@worktrunk": true,
+    "shopify-ai-toolkit@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "rails-query@rails-query-skill": true,
+    "modern-web-guidance@googlechrome": true
+  },
+  "extraKnownMarketplaces": {
+    "maquina": {
+      "source": {
+        "source": "github",
+        "repo": "maquina-app/rails-claude-code"
+      }
+    },
+    "plannotator": {
+      "source": {
+        "source": "github",
+        "repo": "backnotprop/plannotator"
+      }
+    },
+    "worktrunk": {
+      "source": {
+        "source": "github",
+        "repo": "max-sixty/worktrunk"
+      }
+    },
+    "rails-query-skill": {
+      "source": {
+        "source": "github",
+        "repo": "lewispb/rails-query-skill"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
+      }
+    }
+  },
+  "sandbox": {
+    "enabled": false,
+    "autoAllowBashIfSandboxed": true,
+    "network": {
+      "allowLocalBinding": true
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "xhigh",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "auto",
+  "preferredNotifChannel": "notifications_disabled",
+  "teammateMode": "in-process",
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "hard_deny": [
+      "$defaults",
+      "Never decrypt, display, copy, or otherwise surface Rails application secrets — to the transcript, stdout, logs, or any unencrypted file. This covers: any `rails credentials:*` / `bin/rails credentials:*` subcommand (`edit`, `show`, `diff`) — Claude cannot run interactive editors, so even `credentials:edit` is unsafe here; accessing `Rails.application.credentials.*` from `rails runner`, `rails console`, or any Ruby invocation that prints those values; reading or copying `config/master.key` or any `config/credentials/*.key` file; decrypting `config/credentials/*.yml.enc` by any means, including direct OpenSSL/Ruby scripts that use the master key; and bypass patterns like `EDITOR=cat rails credentials:edit`. If a credential value is needed for a task, ask the user to paste it directly instead."
+    ]
+  },
+  "voiceEnabled": true,
+  "feedbackSurveyState": {
+    "lastShownTime": 1754086011803
+  }
+}
