@@ -1,3 +1,5 @@
+_Setup Note: This needs to be saved or symlinked as `CLAUDE.md` for Claude Code to automatically pick it up._
+
 ## Development Workflow
 For any non-trivial change (new feature, bug fix, refactor), invoke the `/dev-workflow` skill at the start of the task. It establishes a tracked 11-step checklist (rename → validate → plan → build → test → simplify → review → user review → stage deploy) and gates progression so steps are not skipped or reordered.
 
